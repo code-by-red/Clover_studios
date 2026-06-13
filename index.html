@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clover Studios | Transformamos ideias em conteúdo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clover: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                            950: '#022c22',
+                        },
+                        dark: {
+                            950: '#0b0f17',
+                            900: '#111827',
+                            800: '#1f2937',
+                            700: '#374151',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f17;
+            color: #f3f4f6;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #15803d;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-dark-950/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 bg-gradient-to-tr from-clover-600 to-emerald-400 rounded-xl flex items-center justify-center shadow-lg shadow-clover-500/20 group-hover:scale-105 transition-all duration-300">
+                    <span class="text-2xl text-white">🍀</span>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-white block">Clover<span class="text-clover-400">ST</span></span>
+                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-semibold -mt-1 block">Studios</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#inicio" class="text-gray-300 hover:text-clover-400 font-medium transition-colors">Início</a>
+                <a href="#servicos" class="text-gray-300 hover:text-clover-400 font-medium transition-colors">Serviços</a>
+                <a href="#pacotes" class="text-gray-300 hover:text-clover-400 font-medium transition-colors">Pacotes Promos</a>
+                <a href="#personalizar" class="text-gray-300 hover:text-clover-400 font-medium transition-colors">Criador Customizado</a>
+                <a href="#sobre" class="text-gray-300 hover:text-clover-400 font-medium transition-colors">Sobre Nós</a>
+            </nav>
+
+            <!-- CTA / Contact -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="https://instagram.com/cloverst_udios" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-all">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="#pacotes" class="bg-gradient-to-r from-clover-600 to-emerald-500 hover:from-clover-500 hover:to-emerald-400 text-white font-semibold px-5 h-11 rounded-xl flex items-center justify-center shadow-lg shadow-clover-500/10 hover:shadow-clover-500/20 hover:-translate-y-0.5 transition-all duration-300">
+                    Ver Preços
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white focus:outline-none">
+                <span class="w-5 h-0.5 bg-current transition-all duration-300 origin-center mb-1"></span>
+                <span class="w-5 h-0.5 bg-current transition-all duration-300 origin-center my-0.5"></span>
+                <span class="w-5 h-0.5 bg-current transition-all duration-300 origin-center mt-1"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-950/95 border-b border-white/10 px-4 pt-2 pb-6 space-y-3 transition-all duration-300">
+            <a href="#inicio" class="mobile-link block py-2.5 px-4 rounded-lg hover:bg-white/5 text-gray-300 hover:text-clover-400 transition-colors">Início</a>
+            <a href="#servicos" class="mobile-link block py-2.5 px-4 rounded-lg hover:bg-white/5 text-gray-300 hover:text-clover-400 transition-colors">Serviços</a>
+            <a href="#pacotes" class="mobile-link block py-2.5 px-4 rounded-lg hover:bg-white/5 text-gray-300 hover:text-clover-400 transition-colors">Pacotes Promos</a>
+            <a href="#personalizar" class="mobile-link block py-2.5 px-4 rounded-lg hover:bg-white/5 text-gray-300 hover:text-clover-400 transition-colors">Criador Customizado</a>
+            <a href="#sobre" class="mobile-link block py-2.5 px-4 rounded-lg hover:bg-white/5 text-gray-300 hover:text-clover-400 transition-colors">Sobre Nós</a>
+            <div class="pt-4 flex items-center space-x-3 px-4">
+                <a href="https://instagram.com/cloverst_udios" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="#pacotes" class="mobile-link flex-1 bg-clover-600 hover:bg-clover-500 text-white text-center py-2.5 rounded-xl font-semibold transition-all">
+                    Ver Preços
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden flex items-center min-h-[90vh]">
+        <!-- Decorative Background Gradients -->
+        <div class="absolute top-1/4 left-0 w-72 h-72 bg-clover-900/20 rounded-full filter blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-96 h-96 bg-emerald-900/15 rounded-full filter blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-10 right-1/4 w-40 h-40 bg-clover-500/5 rounded-full filter blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-clover-950 border border-clover-800/50 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold text-clover-400 shadow-md animate-pulse-slow">
+                        <span>🍀 Clover Studios</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-clover-400"></span>
+                        <span class="text-gray-300 font-normal">Sua agência de conteúdo</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Transformamos <br class="hidden sm:inline">
+                        <span class="bg-gradient-to-r from-clover-400 via-emerald-400 to-green-500 bg-clip-text text-transparent">ideias em conteúdo</span> <br>
+                        de alto impacto.
+                    </h1>
+                    
+                    <p class="text-lg text-gray-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Design profissional, edições de vídeo dinâmicas e dublagens marcantes que engajam o público e impulsionam sua marca. Tudo que seu projeto precisa em um só lugar.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#pacotes" class="w-full sm:w-auto bg-gradient-to-r from-clover-600 via-clover-500 to-emerald-500 text-white font-bold px-8 py-4 rounded-2xl flex items-center justify-center space-x-3 shadow-xl shadow-clover-500/20 hover:shadow-clover-500/35 hover:-translate-y-1 transition-all duration-300">
+                            <span>Conhecer Pacotes</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#personalizar" class="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold px-8 py-4 rounded-2xl flex items-center justify-center space-x-2 hover:-translate-y-1 transition-all duration-300">
+                            <span>Monte Seu Pacote</span>
+                            <span class="text-xs bg-clover-600 px-2 py-0.5 rounded-full text-white">Novo</span>
+                        </a>
+                    </div>
+
+                    <!-- Instagram Fast Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 max-w-md mx-auto lg:mx-0 border-t border-white/10">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold text-white">47+</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Seguidores</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold text-white">10</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Posts</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold text-white">62</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Seguindo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual: Simulated Creative Canvas -->
+                <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-sm sm:max-w-md bg-gradient-to-br from-dark-900 to-dark-950 border border-white/10 rounded-3xl p-6 shadow-2xl shadow-clover-950/50 animate-float">
+                        <!-- Header Controls -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                            </div>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Clover Editor v2.6</span>
+                        </div>
+
+                        <!-- Main Screen Simulator -->
+                        <div class="relative bg-dark-950 rounded-2xl p-4 border border-white/5 aspect-video overflow-hidden flex flex-col justify-between">
+                            <!-- Background effect inside screen -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-clover-950/40 via-transparent to-emerald-950/20 pointer-events-none"></div>
+                            
+                            <!-- Inside screen tags -->
+                            <div class="flex justify-between items-start relative z-10">
+                                <span class="text-[10px] bg-clover-600/90 text-white font-bold px-2 py-0.5 rounded-md uppercase tracking-wide">Rendering</span>
+                                <span class="text-xs text-clover-400 font-mono"><i class="fas fa-circle text-[8px] mr-1 animate-pulse"></i> REC 00:12:59</span>
+                            </div>
+
+                            <!-- Creative Core Center -->
+                            <div class="text-center py-6 relative z-10">
+                                <span class="text-5xl block mb-2 animate-bounce">🎨</span>
+                                <span class="text-sm font-bold text-white tracking-wide block">ARTE + EDIÇÃO + DUBLAGEM</span>
+                                <span class="text-xs text-gray-400">Conteúdo pronto para decolar 🚀</span>
+                            </div>
+
+                            <!-- Bottom bar inside screen -->
+                            <div class="flex justify-between items-center text-[10px] text-gray-500 relative z-10 pt-2 border-t border-white/5 font-mono">
+                                <span>1080p 60FPS</span>
+                                <span>9:16 & 16:9</span>
+                            </div>
+                        </div>
+
+                        <!-- Under Video controls (Studio parameters) -->
+                        <div class="mt-6 space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-300 font-medium">✨ Direção de Arte</span>
+                                    <span class="text-clover-400 font-bold">100%</span>
+                                </div>
+                                <div class="w-full bg-dark-950 h-2 rounded-full overflow-hidden border border-white/5">
+                                    <div class="bg-gradient-to-r from-clover-500 to-emerald-400 h-full w-[100%] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-300 font-medium">🎬 Edição Dinâmica</span>
+                                    <span class="text-clover-400 font-bold">100%</span>
+                                </div>
+                                <div class="w-full bg-dark-950 h-2 rounded-full overflow-hidden border border-white/5">
+                                    <div class="bg-gradient-to-r from-clover-500 to-emerald-400 h-full w-[100%] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-300 font-medium">🎙️ Sonoplastia & Dublagem</span>
+                                    <span class="text-clover-400 font-bold">100%</span>
+                                </div>
+                                <div class="w-full bg-dark-950 h-2 rounded-full overflow-hidden border border-white/5">
+                                    <div class="bg-gradient-to-r from-clover-500 to-emerald-400 h-full w-[100%] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-20 bg-dark-900 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Nossa Filosofia 🍀</h2>
+                <p class="text-lg text-gray-400 mt-4">Combinamos criatividade e técnica para gerar conexões reais entre você e sua audiência.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-dark-950 p-6 rounded-2xl border border-white/10 hover:border-clover-500/30 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-clover-950 border border-clover-800/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl">🍀</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Clover Studios</h3>
+                    <p class="text-sm text-gray-400">Um ecossistema focado no crescimento do seu projeto digital com atenção especial aos detalhes.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-dark-950 p-6 rounded-2xl border border-white/10 hover:border-clover-500/30 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-clover-950 border border-clover-800/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl">🚀</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Ideia em Conteúdo</h3>
+                    <p class="text-sm text-gray-400">Pegamos sua premissa simples e transformamos em roteiro, visual refinado e engajamento imediato.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-dark-950 p-6 rounded-2xl border border-white/10 hover:border-clover-500/30 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-clover-950 border border-clover-800/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl">🎨🎬🎙️</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Produção Integrada</h3>
+                    <p class="text-sm text-gray-400">Não sofra contratando três freelancers. Cuidamos do design, da edição de vídeo e da dublagem sob o mesmo teto.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-dark-950 p-6 rounded-2xl border border-white/10 hover:border-clover-500/30 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-clover-950 border border-clover-800/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl">💬</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Suporte Próximo</h3>
+                    <p class="text-sm text-gray-400">O contato direto e ágil via WhatsApp ou DM garante que as alterações sejam feitas com rapidez máxima.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="py-20 relative">
+        <div class="absolute top-1/2 left-1/4 w-80 h-80 bg-clover-900/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Nossas Especialidades ⚡</h2>
+                <p class="text-lg text-gray-400 mt-4">Soluções completas desenhadas para creators, empresas, infoprodutores e marcas pessoais.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Arte -->
+                <div class="bg-gradient-to-b from-dark-900 to-dark-950 rounded-3xl p-8 border border-white/10 hover:border-clover-500/30 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-3xl text-white mb-6 shadow-lg shadow-amber-500/10 group-hover:scale-105 transition-transform">
+                            🎨
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Arte & Direção Visual</h3>
+                        <p class="text-gray-400 leading-relaxed mb-6">
+                            Identidade visual forte é o primeiro passo para parar o scroll do usuário. Criamos capas incríveis, thumbnails magnéticas, posts carrossel para redes sociais e peças de publicidade que convertem.
+                        </p>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Thumbnails de Alta Conversão</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Identidade Visual para Redes</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Criativos de Anúncios (Tráfego Pago)</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Design de Carrosséis para Instagram</span></li>
+                        </ul>
+                    </div>
+                    <a href="#personalizar" class="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold py-3 rounded-xl text-center block transition-all">Começar com Arte</a>
+                </div>
+
+                <!-- Service 2: Edição -->
+                <div class="bg-gradient-to-b from-dark-900 to-dark-950 rounded-3xl p-8 border border-white/10 hover:border-clover-500/30 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-500 to-red-400 flex items-center justify-center text-3xl text-white mb-6 shadow-lg shadow-rose-500/10 group-hover:scale-105 transition-transform">
+                            🎬
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Edição Cinematográfica</h3>
+                        <p class="text-gray-400 leading-relaxed mb-6">
+                            Dominamos o ritmo do Reels, TikTok, YouTube Shorts e vídeos longos. Nossas edições são ultra dinâmicas, com legendas sincronizadas, efeitos sonoros imersivos, cortes ágeis e transições imperceptíveis.
+                        </p>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Shorts / Reels / TikToks Dinâmicos</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Legendas Animadas Estilo Viral</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Sound Design e Efeitos Especiais</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Vídeos Institucionais e VSL</span></li>
+                        </ul>
+                    </div>
+                    <a href="#personalizar" class="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold py-3 rounded-xl text-center block transition-all">Começar com Edição</a>
+                </div>
+
+                <!-- Service 3: Dublagem -->
+                <div class="bg-gradient-to-b from-dark-900 to-dark-950 rounded-3xl p-8 border border-white/10 hover:border-clover-500/30 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center text-3xl text-white mb-6 shadow-lg shadow-purple-500/10 group-hover:scale-105 transition-transform">
+                            🎙️
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Locução & Dublagem</h3>
+                        <p class="text-gray-400 leading-relaxed mb-6">
+                            Uma boa voz faz toda a diferença. Oferecemos serviços profissionais de narração, locução comercial e dublagem de conteúdos em diversos tons e ritmos para potencializar o profissionalismo do seu projeto.
+                        </p>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Narração de Vídeos Documentário / Dark</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Locuções Comercias e Corporativas</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Dublagem e Sincronização Labial</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check text-clover-400"></i> <span>Tratamento de Áudio & Limpeza de Ruído</span></li>
+                        </ul>
+                    </div>
+                    <a href="#personalizar" class="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold py-3 rounded-xl text-center block transition-all">Começar com Dublagem</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="pacotes" class="py-20 bg-dark-900 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs bg-clover-950 border border-clover-800 text-clover-400 font-bold px-3 py-1 rounded-full uppercase tracking-widest">🎥 Pacotes Promocionais</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Nossas Melhores Ofertas 🔥</h2>
+                <p class="text-lg text-gray-400 mt-2">Escolha o pacote promocional ideal para o volume de conteúdo que você precisa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Package 1: Start -->
+                <div class="bg-dark-950 rounded-3xl p-8 border border-white/10 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300 relative">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-white">Starter Creator</h3>
+                                <p class="text-xs text-gray-400 mt-1">Ideal para quem está começando</p>
+                            </div>
+                            <span class="text-xs bg-white/5 border border-white/10 text-gray-300 px-2 py-1 rounded-md font-semibold">Mensal</span>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="my-6">
+                            <span class="text-sm text-gray-400">Por apenas</span>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-extrabold text-white tracking-tight">349</span>
+                                <span class="text-gray-400 text-sm">/mês</span>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="border-t border-white/5 pt-6 space-y-4">
+                            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block">O que está incluso:</span>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span><strong>5 Artes / Thumbnails</strong> Personalizadas</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span><strong>4 Edições de Vídeo</strong> (Até 1 min cada)</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span>Legendas Dinâmicas Inclusas</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-500 line-through">
+                                    <i class="fas fa-times text-xs"></i>
+                                    <span>Dublagem / Locução Profissional</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-500 line-through">
+                                    <i class="fas fa-times text-xs"></i>
+                                    <span>Suporte Prioritário 24/7</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button onclick="openPurchaseModal('Starter Creator', 'R$ 349,00 /mês', '5 Artes/Thumbnails + 4 Edições de Vídeo (até 1min cada)')" class="mt-8 w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold py-4 rounded-2xl transition-all">
+                        Contratar Starter
+                    </button>
+                </div>
+
+                <!-- Package 2: Pro (Featured) -->
+                <div class="bg-dark-950 rounded-3xl p-8 border-2 border-clover-500 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300 relative shadow-2xl shadow-clover-950/50">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-clover-600 to-emerald-500 text-white text-xs font-extrabold tracking-widest uppercase py-1.5 px-4 rounded-full shadow-lg">
+                        ⭐ MAIS VENDIDO
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-white flex items-center">
+                                    Pro Producer 
+                                    <span class="ml-2 text-base text-clover-400">🔥</span>
+                                </h3>
+                                <p class="text-xs text-gray-400 mt-1">Sua marca no próximo nível</p>
+                            </div>
+                            <span class="text-xs bg-clover-950 border border-clover-800 text-clover-400 px-2 py-1 rounded-md font-bold">Mensal</span>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="my-6">
+                            <span class="text-sm text-gray-400">Por apenas</span>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-extrabold text-white tracking-tight">699</span>
+                                <span class="text-gray-400 text-sm">/mês</span>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="border-t border-white/5 pt-6 space-y-4">
+                            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block">O que está incluso:</span>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span><strong>12 Artes / Thumbnails</strong> Ultra Premium</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span><strong>10 Edições de Vídeo</strong> (Até 1.5 min cada)</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span>Legendas Animadas + Sound Effects</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span><strong>Até 3 Dublagens</strong> inclusas (Locução curta)</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span>Suporte Direto via Grupo Exclusivo</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button onclick="openPurchaseModal('Pro Producer', 'R$ 699,00 /mês', '12 Artes + 10 Edições de Vídeo + Até 3 Dublagens/Locuções curtas')" class="mt-8 w-full bg-gradient-to-r from-clover-600 to-emerald-500 hover:from-clover-500 hover:to-emerald-400 text-white font-bold py-4 rounded-2xl shadow-lg shadow-clover-500/20 transition-all">
+                        Contratar Pro Producer
+                    </button>
+                </div>
+
+                <!-- Package 3: Premium Studio -->
+                <div class="bg-dark-950 rounded-3xl p-8 border border-white/10 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300 relative">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-white">Clover Premium</h3>
+                                <p class="text-xs text-gray-400 mt-1">Dominância total de mercado</p>
+                            </div>
+                            <span class="text-xs bg-white/5 border border-white/10 text-gray-300 px-2 py-1 rounded-md font-semibold">Mensal</span>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="my-6">
+                            <span class="text-sm text-gray-400">Por apenas</span>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-2xl font-bold text-white">R$</span>
+                                <span class="text-5xl font-extrabold text-white tracking-tight">1.299</span>
+                                <span class="text-gray-400 text-sm">/mês</span>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="border-t border-white/5 pt-6 space-y-4">
+                            <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block">O que está incluso:</span>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span><strong>Artes / Capas ILIMITADAS</strong> (Até 1 por dia)</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span><strong>20 Edições de Vídeo</strong> (Curtos ou Longos)</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span>Locuções e Dublagens ILIMITADAS</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span>Roteirização e Estratégia de Conteúdo</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i class="fas fa-check text-clover-400 text-xs"></i>
+                                    <span>Prazo de Entrega Prioritário (24h-48h)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button onclick="openPurchaseModal('Clover Premium', 'R$ 1.299,00 /mês', 'Artes Ilimitadas + 20 Edições + Dublagens Ilimitadas + Estratégia')" class="mt-8 w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold py-4 rounded-2xl transition-all">
+                        Contratar Premium
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="personalizar" class="py-20 relative">
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-emerald-900/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-gradient-to-br from-dark-900 to-dark-950 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                
+                <div class="text-center mb-8">
+                    <span class="text-xs bg-clover-950 border border-clover-800 text-clover-400 font-bold px-3 py-1 rounded-full uppercase tracking-widest">Calculadora Dinâmica</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-3">Monte seu Pacote Customizado 🛠️</h2>
+                    <p class="text-gray-400 text-sm mt-1">Escolha apenas a quantidade exata do que precisa e pague um preço justo proporcional.</p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Art Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-bold text-white text-lg flex items-center gap-2">
+                                <span>🎨</span> Quantidade de Artes / Capas
+                            </label>
+                            <span class="text-clover-400 font-bold bg-clover-950/50 px-3 py-1 rounded-lg border border-clover-900" id="art-count-label">5 artes</span>
+                        </div>
+                        <input type="range" id="art-range" min="0" max="30" value="5" class="w-full h-2 bg-dark-900 rounded-lg appearance-none cursor-pointer accent-clover-500">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>Nenhuma</span>
+                            <span>15 artes</span>
+                            <span>30 artes</span>
+                        </div>
+                    </div>
+
+                    <!-- Video Editing Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-bold text-white text-lg flex items-center gap-2">
+                                <span>🎬</span> Edições de Vídeo (até 1.5min)
+                            </label>
+                            <span class="text-clover-400 font-bold bg-clover-950/50 px-3 py-1 rounded-lg border border-clover-900" id="video-count-label">4 vídeos</span>
+                        </div>
+                        <input type="range" id="video-range" min="0" max="25" value="4" class="w-full h-2 bg-dark-900 rounded-lg appearance-none cursor-pointer accent-clover-500">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>Nenhum</span>
+                            <span>12 vídeos</span>
+                            <span>25 vídeos</span>
+                        </div>
+                    </div>
+
+                    <!-- Dubbing Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-bold text-white text-lg flex items-center gap-2">
+                                <span>🎙️</span> Dublagem / Narrações de Áudio
+                            </label>
+                            <span class="text-clover-400 font-bold bg-clover-950/50 px-3 py-1 rounded-lg border border-clover-900" id="dubbing-count-label">0 narrações</span>
+                        </div>
+                        <input type="range" id="dubbing-range" min="0" max="15" value="0" class="w-full h-2 bg-dark-900 rounded-lg appearance-none cursor-pointer accent-clover-500">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>Nenhuma</span>
+                            <span>7 narrações</span>
+                            <span>15 narrações</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Calculation Display -->
+                    <div class="bg-dark-950 p-6 rounded-2xl border border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div>
+                            <span class="text-xs text-gray-400 uppercase tracking-widest font-semibold block">Estimativa de Investimento</span>
+                            <div class="flex items-baseline space-x-1 mt-1">
+                                <span class="text-xl font-bold text-white">R$</span>
+                                <span class="text-4xl font-extrabold text-white tracking-tight" id="custom-price-label">349</span>
+                                <span class="text-gray-400 text-sm">/estimado</span>
+                            </div>
+                            <span class="text-[10px] text-clover-400 block mt-1"><i class="fas fa-gift"></i> Desconto progressivo aplicado automaticamente!</span>
+                        </div>
+                        
+                        <button onclick="orderCustomPackage()" class="w-full sm:w-auto bg-gradient-to-r from-clover-600 to-emerald-500 hover:from-clover-500 hover:to-emerald-400 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-clover-500/15 flex items-center justify-center space-x-2 transition-all">
+                            <span>Fazer Pedido Desse Combo</span>
+                            <i class="fas fa-shopping-cart text-sm"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-20 bg-dark-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Nosso Conteúdo em Ação 🎬</h2>
+                <p class="text-lg text-gray-400 mt-2">Veja exemplos conceituais de como seu conteúdo pode ficar com nossas artes, dublagens e edições.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-dark-950 rounded-2xl overflow-hidden border border-white/10 group hover:border-clover-500/30 transition-all duration-300">
+                    <div class="relative aspect-video bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/111827/10b981?text=Arte+de+Capa+Clover')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">Arte Visual</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold text-white group-hover:text-clover-400 transition-colors">Thumbnails Magnéticas</h4>
+                        <p class="text-sm text-gray-400 mt-2">Projetos de identidade visual criados especificamente para obter o maior CTR (taxa de clique) possível em canais de YouTube e posts do Instagram.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-dark-950 rounded-2xl overflow-hidden border border-white/10 group hover:border-clover-500/30 transition-all duration-300">
+                    <div class="relative aspect-video bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/111827/ef4444?text=Cortes+e+Edicao+Viral')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">Edição de Vídeo</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold text-white group-hover:text-clover-400 transition-colors">Cortes de Alta Retenção</h4>
+                        <p class="text-sm text-gray-400 mt-2">Vídeos curtos de ritmo acelerado com inserções de zoom-ins, efeitos sonoros imersivos, memes inteligentes e transições rápidas.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-dark-950 rounded-2xl overflow-hidden border border-white/10 group hover:border-clover-500/30 transition-all duration-300">
+                    <div class="relative aspect-video bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/111827/6366f1?text=Dublagem+e+Narração')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">Dublagem</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold text-white group-hover:text-clover-400 transition-colors">Dublagem e Narrativas Profissionais</h4>
+                        <p class="text-sm text-gray-400 mt-2">Vozes versáteis, dinâmicas e limpas, ideais para vídeos de canais dark, tutoriais envolventes ou campanhas corporativas completas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-white">Dúvidas Frequentes 🤔</h2>
+                <p class="text-lg text-gray-400 mt-2">Tudo o que você precisa saber sobre o fluxo de trabalho da Clover Studios.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-dark-900 border border-white/10 rounded-2xl overflow-hidden">
+                    <button class="w-full py-5 px-6 text-left flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span>Como funciona o suporte pós-compra?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 border-t border-white/5 text-gray-400 text-sm leading-relaxed">
+                            Logo após a confirmação do pagamento do pacote escolhido, entraremos em contato via WhatsApp e daremos início ao grupo de trabalho oficial do seu projeto. Lá, você poderá enviar referências de arte, roteiros para dublagem e os arquivos de vídeo para edição de forma centralizada.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-dark-900 border border-white/10 rounded-2xl overflow-hidden">
+                    <button class="w-full py-5 px-6 text-left flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span>Qual é o prazo médio de entrega das produções?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 border-t border-white/5 text-gray-400 text-sm leading-relaxed">
+                            Artes e thumbnails costumam ser entregues em até 24h a 48h. Edições de vídeo e dublagens podem levar de 2 a 5 dias úteis, dependendo do pacote e da complexidade das edições contratadas. No pacote Premium, sua prioridade de fila é máxima!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-dark-900 border border-white/10 rounded-2xl overflow-hidden">
+                    <button class="w-full py-5 px-6 text-left flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span>Posso pedir alterações se não gostar do resultado?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 border-t border-white/5 text-gray-400 text-sm leading-relaxed">
+                            Com certeza! Nosso objetivo é transformar suas ideias perfeitamente. Damos direito a refações sem custos extras dentro dos limites combinados no início do projeto (geralmente até 3 rodadas de ajustes finos por peça).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-dark-900 border border-white/10 rounded-2xl overflow-hidden">
+                    <button class="w-full py-5 px-6 text-left flex justify-between items-center text-white font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span>O criador de pacotes calcula o preço final?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 border-t border-white/5 text-gray-400 text-sm leading-relaxed">
+                            Sim, o cálculo é uma estimativa muito próxima que já aplica descontos para volumes maiores de pedidos. Se você fechar o pedido daquele combo gerado, nossa equipe valida se o preço atende perfeitamente à complexidade ou se conseguimos um preço ainda melhor!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-950 border-t border-white/10 pt-16 pb-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <!-- Brand details -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-clover-600 rounded-xl flex items-center justify-center">
+                            <span class="text-2xl text-white">🍀</span>
+                        </div>
+                        <span class="text-xl font-extrabold tracking-tight text-white">Clover Studios</span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-sm">
+                        Transformamos suas grandes ideias em artes incríveis, edições de vídeo dinâmicas e dublagens que grudam na cabeça da audiência. O próximo nível do seu canal ou negócio começa aqui.
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <a href="https://instagram.com/cloverst_udios" target="_blank" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-clover-600 hover:text-white flex items-center justify-center text-gray-300 transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/5511922048764" target="_blank" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-green-600 hover:text-white flex items-center justify-center text-gray-300 transition-all">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Services Fast Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">O que fazemos</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#servicos" class="hover:text-clover-400 transition-colors">🎨 Design & Thumbnails</a></li>
+                        <li><a href="#servicos" class="hover:text-clover-400 transition-colors">🎬 Edição de Vídeos Virais</a></li>
+                        <li><a href="#servicos" class="hover:text-clover-400 transition-colors">🎙️ Locução & Dublagem</a></li>
+                        <li><a href="#pacotes" class="hover:text-clover-400 transition-colors">🎥 Pacotes Mensais</a></li>
+                    </ul>
+                </div>
+
+                <!-- Instagram Bio Direct link -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Bio Instagram</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center space-x-2">🍀 Clover Studios</li>
+                        <li class="flex items-center space-x-2">🚀 Ideia em conteúdo</li>
+                        <li class="flex items-center space-x-2">💬 Chama na DM / Whats</li>
+                        <li class="flex items-center space-x-2">🎥 Pacotes Promocionais</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Direct Contact info -->
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 Clover Studios. Todos os direitos reservados.</p>
+                <div class="flex items-center space-x-4">
+                    <span>CNPJ/Contato: 55 11 92204-8764</span>
+                    <span class="w-1 h-1 rounded-full bg-gray-600"></span>
+                    <a href="https://instagram.com/cloverst_udios" target="_blank" class="hover:underline">@cloverst_udios</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- This modal will trigger when a user clicks 'Buy' to request their name/context and formulate the exact WA payload -->
+    <div id="purchase-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-dark-900 border border-white/10 rounded-3xl w-full max-w-lg p-6 sm:p-8 relative shadow-2xl animate-float">
+            
+            <!-- Close button -->
+            <button onclick="closePurchaseModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white focus:outline-none">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+
+            <!-- Title -->
+            <div class="flex items-center space-x-3 mb-6">
+                <span class="text-3xl">🍀</span>
+                <div>
+                    <h3 class="text-xl font-bold text-white">Finalizar Pedido</h3>
+                    <p class="text-xs text-gray-400">Você será direcionado diretamente para o nosso WhatsApp para fechar os detalhes do seu projeto.</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Package Summary Card -->
+                <div class="bg-dark-950 p-4 rounded-2xl border border-clover-500/30">
+                    <span class="text-[10px] text-clover-400 font-extrabold uppercase tracking-widest block">Pacote Escolhido</span>
+                    <div class="flex justify-between items-center mt-1">
+                        <span class="font-bold text-white text-base sm:text-lg" id="modal-package-name">Starter Creator</span>
+                        <span class="text-clover-400 font-extrabold font-mono" id="modal-package-price">R$ 349,00</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2 border-t border-white/5 pt-2" id="modal-package-desc">
+                        5 Artes/Thumbnails + 4 Edições de Vídeo
+                    </p>
+                </div>
+
+                <!-- Input fields for better WhatsApp Message context -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-1">Qual o seu nome?</label>
+                    <input type="text" id="client-name" placeholder="Ex: Lucas Silva" class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-clover-500 transition-colors">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-1">Algum detalhe adicional? (Opcional)</label>
+                    <textarea id="client-details" placeholder="Ex: Preciso de edições com legendas coloridas e focadas em tecnologia" rows="3" class="w-full bg-dark-950 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-clover-500 transition-colors resize-none"></textarea>
+                </div>
+
+                <!-- Launch WA Button -->
+                <button onclick="sendOrderToWhatsapp()" class="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-500/10 flex items-center justify-center space-x-3 transition-all">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Enviar Pedido via WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // Custom Pricing parameters (approx cost estimation per unit)
+        const ART_UNIT_PRICE = 40; // 40 BRL per thumbnail
+        const VIDEO_UNIT_PRICE = 65; // 65 BRL per short video editing
+        const DUBBING_UNIT_PRICE = 90; // 90 BRL per voiceover narration
+
+        // Sliders
+        const artRange = document.getElementById('art-range');
+        const videoRange = document.getElementById('video-range');
+        const dubbingRange = document.getElementById('dubbing-range');
+
+        // Slider labels
+        const artCountLabel = document.getElementById('art-count-label');
+        const videoCountLabel = document.getElementById('video-count-label');
+        const dubbingCountLabel = document.getElementById('dubbing-count-label');
+        const customPriceLabel = document.getElementById('custom-price-label');
+
+        // Modal Elements
+        const purchaseModal = document.getElementById('purchase-modal');
+        const modalPackageName = document.getElementById('modal-package-name');
+        const modalPackagePrice = document.getElementById('modal-package-price');
+        const modalPackageDesc = document.getElementById('modal-package-desc');
+        const clientNameInput = document.getElementById('client-name');
+        const clientDetailsInput = document.getElementById('client-details');
+
+        // Current Active package details to submit
+        let activeOrderName = '';
+        let activeOrderPrice = '';
+        let activeOrderDesc = '';
+
+        // Mobile Menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile drawer when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Toggle Accordion / FAQ
+        function toggleFaq(button) {
+            const body = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (body.style.maxHeight && body.style.maxHeight !== '0px') {
+                body.style.maxHeight = '0px';
+                icon.classList.remove('rotate-180');
+            } else {
+                body.style.maxHeight = body.scrollHeight + 'px';
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // Live Custom Price Calculation based on sliders with volume discount
+        function updateCustomPrice() {
+            const artQty = parseInt(artRange.value);
+            const videoQty = parseInt(videoRange.value);
+            const dubbingQty = parseInt(dubbingRange.value);
+
+            // Update Labels
+            artCountLabel.textContent = `${artQty} ${artQty === 1 ? 'arte' : 'artes'}`;
+            videoCountLabel.textContent = `${videoQty} ${videoQty === 1 ? 'vídeo' : 'vídeos'}`;
+            dubbingCountLabel.textContent = `${dubbingQty} ${dubbingQty === 1 ? 'narração' : 'narrações'}`;
+
+            // Calculate Base Cost
+            let rawCost = (artQty * ART_UNIT_PRICE) + (videoQty * VIDEO_UNIT_PRICE) + (dubbingQty * DUBBING_UNIT_PRICE);
+
+            // Apply Volume Discount factor
+            const totalItems = artQty + videoQty + dubbingQty;
+            let discount = 1.0;
+            if (totalItems >= 20) {
+                discount = 0.75; // 25% off for very large volumes
+            } else if (totalItems >= 12) {
+                discount = 0.82; // 18% off
+            } else if (totalItems >= 6) {
+                discount = 0.90; // 10% off
+            }
+
+            let finalCost = Math.round(rawCost * discount);
+
+            // UI Minimum if client selects anything, else 0
+            if (totalItems > 0 && finalCost < 100) {
+                finalCost = 100; // minimum package entry point
+            } else if (totalItems === 0) {
+                finalCost = 0;
+            }
+
+            customPriceLabel.textContent = finalCost.toLocaleString('pt-BR');
+        }
+
+        // Attach Slider Event Listeners
+        [artRange, videoRange, dubbingRange].forEach(slider => {
+            slider.addEventListener('input', updateCustomPrice);
+        });
+
+        // Open Purchase Confirmation Modal
+        function openPurchaseModal(packageName, price, description) {
+            activeOrderName = packageName;
+            activeOrderPrice = price;
+            activeOrderDesc = description;
+
+            // Fill modal content
+            modalPackageName.textContent = packageName;
+            modalPackagePrice.textContent = price;
+            modalPackageDesc.textContent = description;
+
+            // Reset inputs
+            clientNameInput.value = '';
+            clientDetailsInput.value = '';
+
+            // Display Modal
+            purchaseModal.classList.remove('hidden');
+            purchaseModal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // block scrolling
+        }
+
+        // Close Modal
+        function closePurchaseModal() {
+            purchaseModal.classList.add('hidden');
+            purchaseModal.classList.remove('flex');
+            document.body.style.overflow = ''; // allow scrolling
+        }
+
+        // Order dynamic combination
+        function orderCustomPackage() {
+            const artQty = artRange.value;
+            const videoQty = videoRange.value;
+            const dubbingQty = dubbingRange.value;
+            const estPrice = customPriceLabel.textContent;
+
+            if (artQty === "0" && videoQty === "0" && dubbingQty === "0") {
+                alert("Por favor, selecione pelo menos 1 serviço nos controles deslizantes para montar o seu pacote.");
+                return;
+            }
+
+            const customName = "Combo Customizado Clover";
+            const customPrice = `R$ ${estPrice},00 /estimado`;
+            const customDesc = `${artQty} Artes + ${videoQty} Vídeos + ${dubbingQty} Narrações`;
+
+            openPurchaseModal(customName, customPrice, customDesc);
+        }
+
+        // Format and redirect payload to Clover WhatsApp Number 5511922048764
+        function sendOrderToWhatsapp() {
+            const clientName = clientNameInput.value.trim();
+            const clientNotes = clientDetailsInput.value.trim();
+
+            if (!clientName) {
+                alert("Por favor, informe seu nome para que possamos iniciar o contato!");
+                return;
+            }
+
+            // Target number provided: 5511922048764
+            const phone = "5511922048764";
+
+            // Craft beautiful WhatsApp dynamic text
+            let messageText = `Olá *Clover Studios*! 🍀\n\n`;
+            messageText += `Vim através do site e gostaria de contratar o seguinte pacote:\n\n`;
+            messageText += `📦 *Pacote:* ${activeOrderName}\n`;
+            messageText += `💰 *Valor:* ${activeOrderPrice}\n`;
+            messageText += `📝 *Incluso:* ${activeOrderDesc}\n\n`;
+            messageText += `👤 *Meu Nome:* ${clientName}\n`;
+            
+            if (clientNotes) {
+                messageText += `💡 *Detalhes do meu projeto:* ${clientNotes}\n`;
+            }
+
+            messageText += `\nVamos agendar o início das produções? 🚀`;
+
+            // Encode string for WhatsApp web URL compatibility
+            const encodedText = encodeURIComponent(messageText);
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodedText}`;
+
+            // Redirect user in a new tab
+            window.open(whatsappUrl, '_blank');
+            closePurchaseModal();
+        }
+
+        // Initialize state calculations
+        window.onload = function () {
+            updateCustomPrice();
+        }
+    </script>
+</body>
+</html>
